@@ -63,7 +63,9 @@ export function useDraftAnalysis() {
           })
 
           explanation =
-            response.explanation && !response.explanation.includes('provider rate limit')
+            response.explanation &&
+            !response.explanation.includes('provider rate limit') &&
+            !response.explanation.startsWith('AI explanation is unavailable')
               ? response.explanation
               : null
         } catch {
