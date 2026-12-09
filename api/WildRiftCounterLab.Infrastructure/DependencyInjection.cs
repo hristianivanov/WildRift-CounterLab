@@ -23,9 +23,11 @@ public static class DependencyInjection
                 $"Unsupported AI provider '{aiProvider}'. Use 'Groq' or 'Gemini'.");
         }
 
-        services.AddKeyedScoped<IAiExplanationProvider>("external", (_, _) =>
+        services.AddKeyedScoped<IAiExplanationProvider>("external", (sp, _) =>
             aiProvider.Equals("Groq", StringComparison.OrdinalIgnoreCase)
-                ? (IAiExplanationProvider)new GroqAiExplanationProvider(configuration)
+                ? (IAiExplanationProvider)new GroqAiExplanationProvider(
+                    configuration,
+                    sp.GetRequiredService<Microsoft.Extensions.Logging.ILogger<GroqAiExplanationProvider>>())
                 : new GeminiAiExplanationProvider(configuration));
         services.AddScoped<IAiExplanationProvider, CachedAiExplanationProvider>();
 
